@@ -15,7 +15,7 @@
     "https://www.googleapis.com/*"
   ],
   "oauth2": {
-    "client_id": "817286708502-f5qdsk3nbualcq2l8cat248bolvb58vf.apps.googleusercontent.com",
+    "client_id": "PASTE YOUR OAUTH URL HERE",
     "scopes": [
       "https://www.googleapis.com/auth/drive.file"
     ]
