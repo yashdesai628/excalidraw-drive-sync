@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="popup.css" />
+    <title>Excalidraw Drive Sync</title>
+  </head>
+  <body>
+    <header class="eds-header">
+      <div class="eds-brand">
+        <span class="eds-logo"></span>
+        <div>
+          <div class="eds-title">Excalidraw Drive Sync</div>
+          <div class="eds-subtitle">Google Drive integration</div>
+        </div>
+      </div>
+      <span id="auth-status" class="eds-chip">…</span>
+    </header>
+
+    <section id="auth-section" class="eds-section" hidden>
+      <p class="eds-muted" id="auth-message"></p>
+      <button id="signin-btn" class="eds-btn eds-btn-primary">Sign in with Google</button>
+      <button id="signout-btn" class="eds-btn" hidden>Sign out</button>
+    </section>
+
+    <section id="setup-warning" class="eds-warning" hidden>
+      <strong>OAuth is not configured yet.</strong>
+      <p>
+        Add your Google OAuth client ID to
+        <code>manifest.json</code> and reload the extension. See README.md.
+      </p>
+    </section>
+
+    <section id="files-section" class="eds-section" hidden>
+      <div class="eds-current-row">
+        <div>
+          <div class="eds-label">Current file</div>
+          <div id="current-file" class="eds-current-name">None</div>
+        </div>
+        <div class="eds-current-actions">
+          <button id="save-now-btn" class="eds-btn">Save now</button>
+          <button id="detach-btn" class="eds-btn" title="Stop syncing this file">Detach</button>
+        </div>
+      </div>
+
+      <label class="eds-toggle-row">
+        <input id="autosave-toggle" type="checkbox" checked />
+        <span>Autosave every minute</span>
+      </label>
+
+      <div class="eds-divider"></div>
+
+      <div class="eds-label">Open a file from Drive</div>
+      <input id="file-search" class="eds-search" type="search" placeholder="Search files…" />
+      <ul id="file-list" class="eds-file-list"></ul>
+      <p id="file-empty" class="eds-muted" hidden></p>
+
+      <div class="eds-new-row">
+        <input id="new-file-name" class="eds-new-name" type="text" placeholder="New file name" value="Untitled" />
+        <button id="new-file-btn" class="eds-btn eds-btn-primary">Create</button>
+      </div>
+    </section>
+
+    <footer class="eds-footer">
+      Files are stored in the “Excalidraw Sync” folder on your Google Drive.
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
